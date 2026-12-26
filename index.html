@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9AST7dCnqNrblFwSFpCIVXiiDeBytNjFt9K3R/uZScs='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,"><title>合账 · 项目结算工作台</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172f34;--muted:#587075;--line:#dfe6e5;--green:#096655;--bg:#f4f6f7;--gold:#9d5513}
+body{margin:0;color:var(--ink);font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:var(--bg)}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,main{max-width:1192px;margin:auto;padding:0 32px}
+.top,.between,.head,nav,footer,.brand,.pick,.actions,.item,.pair{display:flex;align-items:center;gap:14px}
+.top{height:72px}.brand{font-size:22px;gap:9px;color:#0a5345}.subtitle{border-left:1px solid var(--line);padding-left:15px;font-size:15px}.spacer{flex:1}
+button,select,input{font:inherit;color:inherit;border:1px solid #cedbd9;background:white;border-radius:8px;padding:9px 15px;font-size:15px;min-height:43px}
+button,select{cursor:pointer;font-weight:600}button:hover:enabled{background:#e6f2ee;border-color:#87b5a8}button:disabled{opacity:.53;cursor:not-allowed}
+button.primary{color:white;background:var(--green);border-color:transparent}button.primary:hover:enabled{background:#064e40}
+button.light{background:transparent;border-color:transparent;color:var(--green);padding:6px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #55b5a4;outline-offset:2px}
+#save,.eyebrow,small,label,footer,.muted{color:var(--muted);font-size:14px}
+#save{font-size:13px}.between,.head,footer,.item{justify-content:space-between}
+.head{margin:30px 0 14px}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.5px}h2{font-size:19px}h3{font-size:16px}p{margin:9px 0}.pick{gap:10px}
+nav{gap:32px;border-bottom:1px solid #d4dfdc;margin-bottom:22px}
+nav button{border:none;background:none;border-radius:0;padding:12px 1px;color:var(--muted);border-bottom:3px solid transparent;font-size:16px}
+nav button.active{border-color:var(--green);color:var(--green)}
+#view{animation:in .18s ease-out}@keyframes in{from{opacity:.7;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){#view{animation:none}}
+.hero{background:#103e3a;color:white;border-radius:15px;padding:26px 32px;display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:center;margin-bottom:20px}
+.hero small{color:#bcd8d2}.hero .num{font:600 clamp(31px,3.5vw,46px)/1.35 "Segoe UI",sans-serif;letter-spacing:-1.2px;display:block;margin:5px 0}
+.hero .num span{font-size:24px;color:#a1e6c2;margin-right:7px}
+.hero .chart{border-left:1px solid #3a605b;padding:4px 0 4px 36px}
+.hero .between{font-size:15px}.hero .bar{margin:13px 0 16px;background:#578982}.hero .bar i{background:#8fe3ba}
+.bar{display:flex;overflow:hidden;border-radius:4px;height:15px;background:#bacdce;margin:16px 0}.bar i{background:#14856f}
+.key{display:inline-block;height:10px;width:10px;border-radius:2px;background:#578982;margin-right:7px}.key.mint{background:#8fe3ba}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:start}
+article{background:white;border:1px solid var(--line);border-radius:14px;padding:23px 26px;min-width:0}
+.item{padding:11px 0;border-bottom:1px solid #ecf0ef;font-size:15px}.item:last-child{border:0}.item b{font-family:"Segoe UI",sans-serif;text-align:right}
+strong.money,.positive{color:var(--green)}.tag{display:inline-block;color:#086550;background:#e6f5ee;border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600}
+.warn,.tag.warn,#banner{color:#874c0c;background:#fff3df}
+.callout,#banner{padding:12px 15px;border-radius:8px;margin:14px 0;font-size:14px}.calm{background:#ecf6f2;color:#1c584c}
+.actions{flex-wrap:wrap;margin-top:18px;gap:10px}.actions button.primary{flex:1}
+.stack{display:grid;gap:18px;min-width:0}
+ul,ol{padding-left:21px;font-size:15px}li{margin:10px 0}li::marker{color:#8b6326}
+details{margin-top:12px}summary{cursor:pointer;color:var(--green);font-size:14px}
+form{margin:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+input{display:block;width:100%;margin-top:4px;font-size:16px;min-width:0;padding:8px 10px}input:disabled{color:#4b6666;background:#f4f7f6}
+hr{border:0;border-top:1px solid var(--line);margin:19px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+td,th{text-align:right;padding:11px 3px;border-bottom:1px solid #e9efed;overflow-wrap:anywhere}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:var(--muted);font-weight:500}tbody tr:last-child{font-weight:650}td{font-family:"Segoe UI",sans-serif}
+.total{font-size:29px;font-weight:650;color:var(--green);line-height:1.4;overflow-wrap:anywhere}
+.steps{display:flex;gap:6px;margin:0 0 20px}.steps span{flex:1;border-top:4px solid #d6e1df;padding-top:6px;font-size:14px;color:var(--muted)}.steps span.done{border-color:#108069;color:#086550}
+#err,#receiptError{color:#a24125;font-size:14px}
+.logline{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;overflow-wrap:anywhere}
+dialog{width:min(92vw,500px);border:0;border-radius:15px;color:var(--ink);padding:24px}dialog::backdrop{background:#102f3870}
+footer{margin:28px 0;font-size:13px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.hero{gap:16px;padding:23px}.hero .chart{padding-left:18px}.top,main{padding:0 18px}}
+@media(max-width:640px){.top,main{padding:0 14px}.top{height:60px;gap:8px}.brand{font-size:19px}.subtitle,.pick label{display:none}#save{font-size:12px}.hero{display:block;padding:18px}.hero .chart{border:0;border-top:1px solid #3a605b;margin-top:15px;padding:14px 0 0}.hero .between{font-size:14px}.hero .bar{margin:9px 0}.head{margin:20px 0 12px;align-items:end;gap:4px;flex-wrap:wrap}h1{font-size:22px}.eyebrow{font-size:12px}select{max-width:47vw;padding:6px 7px;font-size:14px}nav{justify-content:space-between;gap:4px;margin:0 0 14px}nav button{font-size:15px;padding:10px 0}article{padding:17px 14px}h2{font-size:17px}.grid,.stack{gap:14px}.item{font-size:14px}.fields{gap:10px}.between,footer{flex-wrap:wrap;gap:6px}td,th{font-size:13px;padding:9px 1px}.steps span{font-size:13px}footer{font-size:12px}.actions button{font-size:14px}.tag{font-size:12px}.total{font-size:25px}button{padding:9px 11px}}
+@media(max-width:390px){.head{display:block}.pick{margin-top:8px}.pick label{display:inline}select{max-width:80vw}.hero .between{font-size:13px}.top{gap:3px}.brand{gap:5px}#save{font-size:11px}label{font-size:13px}}
+
+</style></head>
+<body><header><div class="top">
+<strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#096655"/><path fill="#94ebbc" d="m6 10 10-5 10 5-10 5z"/><path stroke="white" stroke-width="2.4" d="m6 16 10 5 10-5M6 22l10 5 10-5"/></svg>合账</strong>
+<span class="subtitle">多项目结算工作台</span><div class="spacer"></div><span id="save">本页试用</span><button id="help" class="light">使用说明</button>
+</div></header>
+<main>
+<div id="banner" hidden></div>
+<div class="head"><div><span class="eyebrow">2026 年 11 月　 /　人民币</span><h1 id="title">项目结算</h1></div><div class="pick"><label for="project">切换项目</label> <select id="project"></select></div></div>
+<nav><button id="overview">月报核对</button><button id="trial">分账试算</button><button id="records">回单与结转</button></nav>
+<section id="view" aria-live="polite"></section>
+<footer><span>合账　·　试用版 1.0</span><span>模拟操作仅限当前浏览器标签页，不连接银行或正式账套。</span></footer>
+</main>
+<dialog id="modal"><div class="between"><h2 id="mt"></h2><button id="close" class="light">关闭</button></div><div id="body"></div></dialog>
+<noscript>请启用 JavaScript 后重新加载。</noscript>
+<script>"use strict";
+const $=id=>document.getElementById(id), money=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}), el=(id,text)=>$(id).textContent=text;
+const item=(a,b,id='')=>'<div class="item"><span>'+a+'</span><b'+(id?' id="'+id+'"':'')+'>'+b+'</b></div>', btn=(id,label,cls='')=>'<button id="'+id+'" class="'+cls+'">'+label+'</button>', on=(id,fn)=>{if($(id))$(id).onclick=fn};
+const b64=v=>Uint8Array.from(atob(v.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0)), pack=v=>btoa(String.fromCharCode(...new Uint8Array(v)));
+let projects=[
+{name:'海湾',desc:'共投演示',sales:42000000,gross:5400000,fees:1800000,net:3600000,bank:18000000,debt:2500000,stock:35000000,wages:900000,tax:500000,extra:400000,source:'虚构项目 · 两位伙伴共同出资',notes:['本月利润先弥补前亏并留存，再按比例分配。','甲有争议款，先支付无争议部分，剩余款项下月解挂。'],params:[0,200000,400000,3600000,6000000,4000000,600000,6000,200000]},
+{name:'松林',desc:'现金紧张',sales:23000000,gross:3800000,fees:1600000,net:2200000,bank:11000000,debt:6800000,stock:19000000,wages:700000,tax:400000,extra:500000,source:'虚构项目 · 可用现金不足',notes:['有利润但现金有限，优先返本，剩余现金再分利。','未进入分利池的利润留待后续期间处理，不在本期重复登记。'],params:[0,0,200000,800000,2000000,2000000,300000,5000,0]}];
+let key=null,states={},idx=0,page=0,queue=Promise.resolve(),p,s,version='1.0';
+const storageId=()=> 'settle-72ab-v1-'+(key?'private':'sample');
+async function init(){
+ const token=location.hash.slice(1);
+ if(token){
+ try{
+ const raw=b64('bRQRN5vMlp0CI11WSf51n6m2EKFau/G0jaN6ZyOxlO9FT6DtMrhSv8+1EvlIE/4jX5OviQ6Rc7WRoR38KMvAUZ/jd5jmd9QexDtfbJ1X09nlrG2NjUNPtQYMeRqaQJHR7IJuVn1lYVRVXopSeOM7byzhFNBSv37wBbN7Mjmk7f9nlLHP1EuODCVBbZB8hx8IcNBSAKXi/2dbHEwPsakz+2Pg4MiScocQdWA+w7WONOKsFkMRRnVLWBR7a2nRf6EqfkevAsXsHCresgi4PFMN6vRpJjieebJjeRnanYuyAZTSpIL5OyZT7c89s1KbgjiQkJJgrHd0whzzsFRu3MzsnKnlZPgxz87xFNI4YeUJtMunAFif69wbivHRL0XdA526p3S6WBw45EIl8kaKo7PJSmOmXfLCiqaeFVXekCXPwMyWu7xKw7iMse5M6KcyGG4OquRShX0l4pa0aENAb5T6wHsnZATi+jDnh3SoQFheE/Xf2GqzvDiUHvsl5nY9SIOiI8z17RND86O5p5L1IiuXPNy1BKdOt6ZwReeNR89RL/Fr8eT9GW9sXUp9U4+rn6AMudza2EgllJ8hvq717oDYD1/smulPjtZ1u0nDeL3NN7tpHLSOZ5XKrv3C+zjbRLZXkzwLAZiO3rRB5dl1Xr3xYp+LMQhEKlJ6JUMSOmXuBDx5oNGuymYrZ6QSl5nl7QPUZmCflOYTwaDkAVHdglY0MEjXsUanNZLlpQgdXJ/6TAIeWWYmG+mfJaCJ/nN6xst8uDHydwGUxne4xA69GOGhb5wS48be6QAhqVVwdxPBbAWAEpjTCMxMSABSqd0mtBVlFSaAsieMEzHStE9XG5MKWYUI6fZ6Z19ytnI6DStTNjqTpE9L3jFU8nNi0QZ4Hzn2dczK7aoTmAn/cyKA4LUiZopm3jUKdPbPuw7i05S5lgjUPsGuviPAT9G7uyxTtzwtROA/wVtwyzHn7WzTOIEELFyHPrJpt9LuV+GtYSL+O2sEdAlInOsCTQG0cRdfN+27XgAlc8PbbuumqE2bYb32BSMZ0G7YHl/WY6HxW3pQQKdnp40ziaTeIMlAbb2Ywbs=');
+ key=await crypto.subtle.importKey('raw',b64(token),{name:'AES-GCM'},false,['encrypt','decrypt']);
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));
+ projects.unshift(JSON.parse(new TextDecoder().decode(clear)));
+ }catch{key=null;banner('案例链接不完整，未解锁历史月报。请复制私信中的完整链接到浏览器。当前仅显示虚构项目。')}
+ }
+ try{
+ let v=sessionStorage.getItem(storageId());
+ if(v){let obj=JSON.parse(v);if(key)obj=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(obj.iv)},key,b64(obj.body))));
+ if(obj.v===version){states=obj.states;idx=obj.idx;page=obj.page}}
+ }catch{banner('未恢复旧演练，已载入初始案例。')}
+ $('project').innerHTML=projects.map((x,i)=>'<option value="'+i+'">'+x.name+' · '+x.desc+'</option>').join('');
+ $('project').onchange=()=>{idx=Number($('project').value);go(0)};
+ ['overview','trial','records'].forEach((id,i)=>on(id,()=>go(i)));
+ on('help',()=>modal('试用说明','<ol><li>先核对月报，再进入分账试算。可修改可用现金、分利比例、返本等假设。</li><li>模拟签认后参数锁定。逐笔登记回单，先付无争议部分，再到下月解除暂挂。</li><li>每个项目独立。刷新可续做，关闭标签页后不保证保留，结清前后均可导出模拟结算单。</li></ol><p>正式支付始终禁用。历史案例需使用完整私信链接，持有链接即可查看，请勿转发。链接无法打开时，请复制到系统浏览器。</p>'));
+ on('close',()=>$('modal').close());go(page,false)
+}
+function banner(t){$('banner').hidden=false;el('banner',t)}
+function modal(t,html){el('mt',t);$('body').innerHTML=html;$('modal').showModal()}
+function save(){
+ let json=JSON.stringify({v:version,idx,page,states});el('save','正在保存');
+ queue=queue.then(async()=>{
+ let text=json;if(key){let iv=crypto.getRandomValues(new Uint8Array(12));text=JSON.stringify({iv:pack(iv),body:pack(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(json)))})}
+ sessionStorage.setItem(storageId(),text);el('save','本页已保存')
+ }).catch(()=>el('save','仅内存保存'))
+}
+function blank(){return {params:p.params.map(x=>(x/100).toFixed(2)),signed:false,released:false,receipts:[]}}
+function go(i,scroll=true){
+ page=i;p=projects[idx];s=states[idx]??=blank();$('project').value=idx;
+ el('title',p.name+' 项目结算');['overview','trial','records'].forEach((id,j)=>$(id).className=j===i?'active':'');
+ $('view').innerHTML='';[overview,trial,records][i]();save();if(scroll)window.scrollTo(0,0)
+}
+function overview(){
+ const pct=(p.net*100/p.gross).toFixed(1);
+ $('view').innerHTML=`<div class="hero"><div><small>管理净利　 /　${p.hist?'历史管理稿 · 未含汇兑':'模拟月报'}</small><strong class="num"><span>¥</span><b id="net">${money(p.net)}</b></strong><small>实销净利率　${(p.net*100/p.sales).toFixed(2)}%　 ·　尚未扣演练留存</small></div>
+ <div class="chart"><div class="between"><strong>追加费用前净利</strong><b>${money(p.gross)}</b></div><div class="bar"><i style="width:${pct}%"></i></div>
+ <div class="between"><span><i class="key mint"></i>管理净利　${pct}%</span><span><i class="key"></i>追加费用　${(100-pct).toFixed(1)}%</span></div></div></div>
+ <div class="grid"><div class="stack"><article><div class="between"><h2>经营利润核对</h2><span class="tag">加减已核平</span></div>
+ ${item('实销额 · 已扣退款',money(p.sales),'sales')+item('追加费用前净利',money(p.gross),'gross')+item('减　追加费用',money(p.fees),'fees')+item('管理净利',money(p.net))}
+ <details><summary>查看费用拆分及来源</summary>${item('工资及场租',money(p.wages))+item('税费',money(p.tax))+item('其他追加',money(p.extra))}<small>${p.source}${p.hist?'。项目月报 C6、C8 至 C10、C16 至 C18，取工作簿缓存值。广告已扣，不重复计费。':''}</small></details></article>
+ <article><h2>资金与货盘</h2>${item('实际结汇 · 本期发生',money(p.bank),'bank')+item('新增应付 · 本期发生',money(p.debt))+item('库存及在途快照',money(p.stock))}
+ <small>结汇发生额不能代替期末可用现金。</small>${p.hist?'<details><summary>核对原币流水</summary>'+item('提款 MXN',money(p.withdraw))+item('结汇 MXN',money(p.settled))+'<small>项目月报 B25 至 E25、E22。人民币和比索分开核对。</small></details>':''}</article></div>
+ <article><div class="between"><h2>${p.hist?'正式分账待补件':'本项目试算规则'}</h2><span class="tag warn">实付锁定</span></div>
+ <ol>${p.notes.map(t=>'<li>'+t+'</li>').join('')}</ol>
+ <div class="callout calm">${p.hist?'历史净利可用于演练。':'本案例数据均为虚构。'}修改参数不会改写月报或产生实际付款。</div>
+ <div class="actions">${btn('start',s.signed?'查看模拟回单':'开始分账试算','primary')}<button id="pay" disabled>正式支付</button></div></article></div>`;
+ on('start',()=>go(s.signed?2:1))
+}
+const labels=['补提费用','弥补前亏','利润留存','可用现金','甲未返本金','乙未返本金','计划返本','甲分利比例 (%)','甲暂挂金额'];
+function cents(x){if(!/^\d{1,8}(\.\d{1,2})?$/.test(x))return NaN;let [a,b='']=x.split('.');return Number(a)*100+Number(b.padEnd(2,'0'))}
+function split(v,a,b){return b?Number((2n*BigInt(v)*BigInt(a)+BigInt(b))/(2n*BigInt(b))):0}
+function calc(){
+ let arr=s.params.map(cents),[fee,loss,keep,cash,a,b,r,ratio,h]=arr;
+ if(!arr.every(Number.isSafeInteger)||ratio>10000)return '请输入非负数，最多八位整数和两位小数，分利比例上限为 100%。';
+ let left=p.net-fee-loss-keep;
+ if(left<0)return '调整、前亏与留存超过净利，暂停分配。请先复核亏损。';
+ if(r>a+b)return '计划返本超过未返本金。';
+ if(r>cash)return '现金不足以返本，请降低计划返本。';
+ let profit=Math.min(left,cash-r),ra=split(r,a,a+b),pa=split(profit,ratio,10000),A=ra+pa,total=r+profit,B=total-A;
+ if(h>A)return '暂挂金额不能超过甲的应付。';
+ let paid=[0,0];s.receipts.forEach(x=>paid[x.who]+=x.amount);
+ let held=s.released?0:h,avail=[A-paid[0]-held,B-paid[1]],owed=total-paid[0]-paid[1];
+ return {fee,loss,keep,cash,a,b,r,ratio,h,left,profit,ra,pa,A,B,total,paid,held,avail,owed}
+}
+function table(q,paid=false){
+ let rows=paid?[['甲',q.A,q.paid[0],q.held,q.avail[0]],['乙',q.B,q.paid[1],0,q.avail[1]],['合计',q.total,q.total-q.owed,q.held,q.owed-q.held]]:[['甲',q.ra,q.pa,q.A],['乙',q.r-q.ra,q.profit-q.pa,q.B],['合计',q.r,q.profit,q.total]];
+ return '<table id="ledger"><thead><tr><th>伙伴</th>'+(paid?'<th>应付</th><th>已核销</th><th>暂挂</th><th>可核销</th>':'<th>返本</th><th>分利</th><th>应付</th>')+'</tr></thead><tbody>'+rows.map(row=>'<tr><td>'+row[0]+'</td>'+row.slice(1).map(x=>'<td>'+money(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function reset(){modal('重置本项目演练？','<p>清除当前项目的参数、签认及模拟回单。其他项目不受影响。</p><div class="actions">'+btn('yes','确认重置','primary')+'</div>');on('yes',()=>{states[idx]=blank();$('modal').close();go(1)})}
+function trial(){
+ $('view').innerHTML=`<div class="grid"><article><div class="between"><h2>分配假设</h2><span class="tag">${s.signed?'模拟签认已锁定':'仅供演练'}</span></div>
+ <p class="muted">可用现金指扣除到期债务和必要储备后的余额。现金先返本，再分利。</p>
+ <div class="fields">${labels.map((x,i)=>'<label>'+x+'<input inputmode="decimal" autocomplete="off" id="v'+i+'" '+(s.signed?'disabled':'')+'></label>').join('')}</div>
+ <p class="muted">返本按未返本金占比。分利按约定比例，甲四舍五入到分，乙取余。</p>
+ ${btn('reset','重置本项目','light')}</article><article id="result"></article></div>`;
+ labels.forEach((x,i)=>{let input=$('v'+i);input.value=s.params[i];input.oninput=()=>{if(s.signed)return;s.params[i]=input.value.trim();preview();save()}});on('reset',reset);preview()
+}
+function preview(){
+ let q=calc();if(typeof q==='string'){$('result').innerHTML='<h2>试算暂停</h2><p id="err">'+q+'</p>';return}
+ $('result').innerHTML=`<div class="between"><h2>分配结果</h2><span class="tag">模拟</span></div>
+ ${item('管理净利',money(p.net))+item('减　补提、前亏及留存',money(p.net-q.left))+item('可分利润上限',money(q.left))+item('现金不足递延',money(q.left-q.profit),'defer')}
+ <p class="muted">本期分利池 · 不含返本</p><div id="pool" class="total">${money(q.profit)}</div>
+ <div class="bar"><i style="width:${q.total?100*q.A/q.total:0}%"></i></div>
+ ${table(q)}<div class="callout calm">甲分利 ${q.ratio/100}%　·　乙分利 ${(10000-q.ratio)/100}%<br>暂挂 ${money(q.h)}，首轮可核销 ${money(q.total-q.h)}。</div>
+ <div class="actions">${btn('sign',s.signed?'查看模拟回单':'模拟双方签认','primary')}</div>`;
+ $('sign').disabled=q.total===0;
+ on('sign',()=>{if(s.signed){go(2);return}modal('确认本期模拟分配','<p>应付合计 '+money(q.total)+' 元，其中返本 '+money(q.r)+' 元。签认后锁定本期参数，不会发起转账。</p><div class="actions">'+btn('confirm','确认模拟签认','primary')+'</div>');on('confirm',()=>{s.signed=true;$('modal').close();go(2)})})
+}
+function records(){
+ if(!s.signed){$('view').innerHTML='<article><h2>尚未模拟签认</h2><p>确认分配方案后，才能登记回单及结转。</p>'+btn('back','去分账试算','primary')+'</article>';on('back',()=>go(1));return}
+ let q=calc(),ready=q.owed-q.held,finish=q.owed===0;
+ let stage=finish?4:s.released?3:ready?1:2;
+ let log=['11 月　双方模拟签认，应付 '+money(q.total)];
+ s.receipts.forEach(x=>{if(x.month===12&&log.every(y=>!y.startsWith('12 月')))log.push('12 月　解除暂挂 '+money(q.h)+'，原期应付不重记。');log.push(x.month+' 月　'+x.id+'　伙伴'+('甲乙'[x.who])+'　'+money(x.amount))});
+ if(s.released&&log.every(x=>!x.startsWith('12 月')))log.push('12 月　解除暂挂 '+money(q.h)+'，原期应付不重记。');
+ if(finish)log.push('全部模拟回单已核平。');
+ $('view').innerHTML=`<div class="steps">${['模拟签认','本月核销',q.h?'跨月解挂':'无需暂挂','核平结转'].map((x,i)=>'<span class="'+(i<stage?'done':'')+'">'+x+'</span>').join('')}</div>
+ <div class="grid"><div class="stack"><article><div class="between"><h2>伙伴应付明细</h2><span class="tag" id="status">${finish?'模拟结清':ready?'待核销':'待跨月解挂'}</span></div>
+ ${table(q,true)}<p class="muted">尚未核销 · 含暂挂</p><div class="total" id="owed">${money(q.owed)}</div>
+ ${item('可用现金余量 · 含未付款',money(q.cash-q.total+q.owed),'cashLeft')}
+ <div class="actions">${btn('export','导出模拟结算单')+btn('reset','重置本项目','light')}</div></article>
+ <article><h2>下期权益结转</h2>
+ ${item('甲 · 未分配本金',money(q.a-q.ra),'carryA')+item('乙 · 未分配本金',money(q.b-q.r+q.ra),'carryB')+item('本期利润留存',money(q.keep))+item('利润递延',money(q.left-q.profit))}
+ <p class="muted">已分配未支付部分保留在 11 月应付，不计入下期待返本金。</p></article></div>
+ <div class="stack"><article id="operation"></article><article><h2>模拟流水</h2>${log.map(x=>'<div class="logline">'+x+'</div>').join('')}</article></div></div>`;
+ on('reset',reset);on('export',()=>exportCsv(q));
+ if(finish){$('operation').innerHTML='<h2>分账已核平</h2><p class="positive">累计核销 '+money(q.total)+' 元，差额 0.00 元。</p><p class="muted">模拟演练结束。未发起真实付款。</p>';return}
+ if(!ready){$('operation').innerHTML='<h2>暂挂款转下月核销</h2><p>首轮无争议部分已核平。假设争议凭据于 12 月补齐，解除甲的暂挂 '+money(q.held)+' 元。</p>'+btn('release','模拟 12 月解挂','primary');on('release',()=>{s.released=true;go(2)});return}
+ $('operation').innerHTML=`<h2>${s.released?'12':'11'} 月模拟回单</h2><p class="muted">可分次登记。请使用演练编号，不要输入真实银行信息。</p>
+ <div class="fields"><label>伙伴<select id="who" style="display:block;width:100%;margin-top:4px">${q.avail.map((v,i)=>v?'<option value="'+i+'">'+('甲乙'[i])+'</option>':'').join('')}</select></label><label>本次核销金额<input id="amount" inputmode="decimal"></label></div>
+ <p><label>模拟回单编号<input id="ref" maxlength="32" value="SIM-${s.released?'12':'11'}-${String(s.receipts.length+1).padStart(3,'0')}"></label></p>
+ <div id="receiptError" role="alert"></div><div class="actions">${btn('record','登记模拟回单','primary')}</div>`;
+ const fill=()=>{$('amount').value=(q.avail[+$('who').value]/100).toFixed(2)};
+ $('who').onchange=fill;fill();
+ on('record',()=>{
+ const id=$('ref').value.trim().toUpperCase(),amount=cents($('amount').value),who=+$('who').value;
+ if(!/^[A-Z0-9][A-Z0-9_-]{0,31}$/.test(id))return el('receiptError','编号限字母、数字、下划线和短横线，首位为字母或数字。');
+ if(s.receipts.some(x=>x.id===id))return el('receiptError','回单编号已登记，请勿重复核销。');
+ if(!Number.isSafeInteger(amount)||amount<=0||amount>q.avail[who])return el('receiptError','金额须大于零，且不能超过该伙伴可核销金额。');
+ s.receipts.push({id,amount,who,month:s.released?12:11});go(2)
+ })
+}
+function exportCsv(q){
+ let rows=[['模拟结算单','2026-11',p.name,'CNY','非付款凭证'],['管理净利',money(p.net)],...labels.map((l,i)=>[l,s.params[i]]),['伙伴','应付','已核销','暂挂','未核销','分利','返本','结转本金'],['甲',...[q.A,q.paid[0],q.held,q.A-q.paid[0],q.pa,q.ra,q.a-q.ra].map(money)],['乙',...[q.B,q.paid[1],0,q.B-q.paid[1],q.profit-q.pa,q.r-q.ra,q.b-q.r+q.ra].map(money)],['合计',money(q.total),money(q.total-q.owed),money(q.held),money(q.owed),money(q.profit),money(q.r),money(q.a+q.b-q.r)],['利润递延',money(q.left-q.profit)],['回单编号','月份','伙伴','金额'],...s.receipts.map(x=>[x.id,x.month,'甲乙'[x.who],money(x.amount)])];
+ let csv=rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download=p.name+'-202611-模拟结算单.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+init();
+
+</script></body></html>
